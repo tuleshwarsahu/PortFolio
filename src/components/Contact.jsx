@@ -50,7 +50,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold mb-1 text-white italic">Location</h3>
-                                <p className="text-slate-400 text-lg">Urkura Birgaon Raipur 493221 C.G.</p>
+                                <p className="text-slate-400 text-lg">Ramnagar Raipur C.G.</p>
                             </div>
                         </div>
                         
