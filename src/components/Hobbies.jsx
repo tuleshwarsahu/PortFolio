@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Trophy, Laugh, ChefHat } from "lucide-react";
 
@@ -27,6 +27,28 @@ const Hobbies = () => {
         },
     ];
 
+    const scrollRef = useRef(null);
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            if (scrollRef.current && scrollRef.current.clientWidth > 0) {
+                const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+                
+                if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 10) {
+                    scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
+                } else {
+                    const firstCard = scrollRef.current.children[0];
+                    if (firstCard) {
+                        const scrollAmount = firstCard.clientWidth + 16; // 16px is gap-4
+                        scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+                    }
+                }
+            }
+        }, 3000);
+
+        return () => clearInterval(timer);
+    }, []);
+
     return (
         <section id="hobbies" className="py-24 bg-slate-900/50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,7 +72,8 @@ const Hobbies = () => {
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Desktop View */}
+                <div className="hidden md:grid md:grid-cols-3 gap-8">
                     {hobbies.map((hobby, index) => (
                         <motion.div
                             key={index}
@@ -65,6 +88,28 @@ const Hobbies = () => {
                             <h3 className="text-2xl font-bold mb-3 text-center text-white">{hobby.name}</h3>
                             <p className="text-slate-400 text-center leading-relaxed font-light">{hobby.description}</p>
                         </motion.div>
+                    ))}
+                </div>
+
+                {/* Mobile View */}
+                <div 
+                    ref={scrollRef}
+                    className="md:hidden flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                >
+                    {hobbies.map((hobby, index) => (
+                        <div key={index} className="w-[85vw] sm:w-[400px] flex-shrink-0 snap-center">
+                            <motion.div
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                className={`h-full p-6 sm:p-8 rounded-3xl border border-slate-700/50 transition-all ${hobby.bg} ${hobby.border}`}
+                            >
+                                <div className="mb-4 sm:mb-6 flex justify-center">{hobby.icon}</div>
+                                <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-center text-white">{hobby.name}</h3>
+                                <p className="text-sm sm:text-base text-slate-400 text-center leading-relaxed font-light">{hobby.description}</p>
+                            </motion.div>
+                        </div>
                     ))}
                 </div>
             </div>

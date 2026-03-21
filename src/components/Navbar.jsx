@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Github, Linkedin, Instagram, Mail } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
@@ -18,15 +18,14 @@ const Navbar = () => {
         { name: "Home", href: "#home" },
         { name: "Skills", href: "#skills" },
         { name: "Education", href: "#education" },
+        { name: "Experience", href: "#experience" },
+        { name: "Projects", href: "#projects" },
+        { name: "Achievements", href: "#achievements" },
         { name: "Hobbies", href: "#hobbies" },
         { name: "Contact", href: "#contact" },
     ];
 
-    const socialLinks = [
-        { icon: <Github size={20} />, href: "https://github.com", label: "GitHub" },
-        { icon: <Linkedin size={20} />, href: "https://linkedin.com/in/linkedin.shekharsahu", label: "LinkedIn" },
-        { icon: <Instagram size={20} />, href: "https://instagram.com/instagram.shekharsahu", label: "Instagram" },
-    ];
+
 
     return (
         <nav
@@ -35,13 +34,16 @@ const Navbar = () => {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
-                    <motion.div
+                    <motion.a
+                        href="#home"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="flex-shrink-0"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.2 }}
+                        className="flex-shrink-0 cursor-pointer block"
                     >
-                        <img src="/logo2.png" alt="Shekhar Logo" className="h-10 w-auto" />
-                    </motion.div>
+                        <img src="/logo.png" alt="Tuleshwar Logo" className="h-10 w-auto" />
+                    </motion.a>
 
                     <div className="hidden md:block">
                         <div className="ml-10 flex items-baseline space-x-4">
@@ -57,22 +59,7 @@ const Navbar = () => {
                         </div>
                     </div>
 
-                    <div className="hidden md:flex items-center space-x-4">
-                        {socialLinks.map((social, index) => (
-                            <motion.a
-                                key={index}
-                                href={social.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="text-slate-400 hover:text-cyan-400 transition-colors"
-                                aria-label={social.label}
-                            >
-                                {social.icon}
-                            </motion.a>
-                        ))}
-                    </div>
+
 
                     <div className="md:hidden">
                         <button
@@ -106,18 +93,7 @@ const Navbar = () => {
                                 </a>
                             ))}
                         </div>
-                        <div className="px-2 pt-2 pb-6 flex items-center justify-around border-t border-slate-800">
-                            {socialLinks.map((social, index) => (
-                                <a
-                                    key={index}
-                                    href={social.href}
-                                    className="text-slate-400 hover:text-cyan-400"
-                                    aria-label={social.label}
-                                >
-                                    {social.icon}
-                                </a>
-                            ))}
-                        </div>
+
                     </motion.div>
                 )}
             </AnimatePresence>

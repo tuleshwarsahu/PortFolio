@@ -1,16 +1,50 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Code2, Database, Server, Smartphone, Layout, Cpu } from "lucide-react";
+import { FaPython, FaJsSquare, FaReact, FaNodeJs, FaAws, FaHtml5, FaCss3Alt } from "react-icons/fa";
+import { SiPostgresql, SiPostman, SiCplusplus } from "react-icons/si";
 
 const Skills = () => {
     const skills = [
-        { name: "React", icon: <Layout className="text-cyan-400" />, level: 90 },
-        { name: "Node.js", icon: <Server className="text-green-500" />, level: 85 },
-        { name: "MongoDB", icon: <Database className="text-emerald-500" />, level: 80 },
-        { name: "Python", icon: <Code2 className="text-blue-500" />, level: 75 },
-        { name: "JavaScript", icon: <Smartphone className="text-yellow-400" />, level: 90 },
-        { name: "Tailwind CSS", icon: <Cpu className="text-sky-400" />, level: 85 },
+        { name: "Python (Django)", icon: <FaPython size={24} className="text-blue-500" />, level: 90 },
+        // { name: "HTML", icon: <FaHtml5 size={24} className="text-orange-500" />, level: 90 },
+        { name: "JavaScript", icon: <FaJsSquare size={24} className="text-yellow-400" />, level: 85 },
+        { name: "React", icon: <FaReact size={24} className="text-cyan-400" />, level: 85 },
+        { name: "Node.js", icon: <FaNodeJs size={24} className="text-green-500" />, level: 80 },
+        { name: "Postgres", icon: <SiPostgresql size={24} className="text-blue-400" />, level: 80 },
+        { name: "AWS", icon: <FaAws size={24} className="text-orange-400" />, level: 75 },
+        { name: "Postman", icon: <SiPostman size={24} className="text-orange-500" />, level: 80 },
+        { name: "C++", icon: <SiCplusplus size={24} className="text-indigo-400" />, level: 75 },
+        // { name: "CSS", icon: <FaCss3Alt size={24} className="text-blue-500" />, level: 85 },
     ];
+
+    const scrollRef = useRef(null);
+
+    // Group skills into chunks of 4 (2 columns * 2 rows) for the mobile slider
+    const skillChunks = [];
+    for (let i = 0; i < skills.length; i += 4) {
+        skillChunks.push(skills.slice(i, i + 4));
+    }
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            if (scrollRef.current && scrollRef.current.clientWidth > 0) {
+                const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+                
+                // If we've reached the end
+                if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 10) {
+                    scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
+                } else {
+                    const firstCard = scrollRef.current.children[0];
+                    if (firstCard) {
+                        const scrollAmount = firstCard.clientWidth + 16; // 16px is gap-4
+                        scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+                    }
+                }
+            }
+        }, 3000);
+
+        return () => clearInterval(timer);
+    }, []);
 
     return (
         <section id="skills" className="py-24 bg-slate-900/50">
@@ -35,7 +69,8 @@ const Skills = () => {
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Desktop View: Original Full Card Grid */}
+                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {skills.map((skill, index) => (
                         <motion.div
                             key={index}
@@ -62,6 +97,28 @@ const Skills = () => {
                                 />
                             </div>
                         </motion.div>
+                    ))}
+                </div>
+
+                {/* Mobile View: Auto-sliding Grid of purely icons (2x2 layout) */}
+                <div 
+                    ref={scrollRef}
+                    className="md:hidden flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                >
+                    {skillChunks.map((chunk, chunkIndex) => (
+                        <div 
+                            key={chunkIndex} 
+                            className="min-w-full flex-shrink-0 grid grid-cols-2 grid-rows-2 gap-4 snap-center"
+                        >
+                            {chunk.map((skill, index) => (
+                                <div 
+                                    key={index}
+                                    className="flex items-center justify-center p-6 aspect-square rounded-2xl bg-slate-900 border border-slate-700/50 shadow-lg"
+                                >
+                                    {React.cloneElement(skill.icon, { size: 64 })}
+                                </div>
+                            ))}
+                        </div>
                     ))}
                 </div>
             </div>

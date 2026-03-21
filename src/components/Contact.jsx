@@ -40,7 +40,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold mb-1 text-white italic">Email</h3>
-                                <p className="text-slate-400 text-lg">shekharsahu1802@gmail.com</p>
+                                <p className="text-slate-400 text-lg">tuleshwarsahu751@gmail.com</p>
                             </div>
                         </div>
 
@@ -50,7 +50,17 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold mb-1 text-white italic">Location</h3>
-                                <p className="text-slate-400 text-lg">Raipur, Chhattisgarh, India</p>
+                                <p className="text-slate-400 text-lg">Urkura Birgaon Raipur 493221 C.G.</p>
+                            </div>
+                        </div>
+                        
+                        <div className="flex items-start gap-6 p-6 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/60 transition-all">
+                            <div className="p-4 rounded-xl bg-green-500/10 text-green-400">
+                                <Phone size={24} />
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-bold mb-1 text-white italic">Phone</h3>
+                                <p className="text-slate-400 text-lg">+919407916514</p>
                             </div>
                         </div>
 

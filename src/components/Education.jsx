@@ -5,18 +5,32 @@ import { GraduationCap, Calendar, MapPin } from "lucide-react";
 const Education = () => {
     const education = [
         {
-            degree: "Master of Science in Information Technology (M.Sc IT)",
-            institution: "Pt Ravi Shankar Shukla University Raipur",
-            duration: "2024 - Present",
-            location: "Raipur, Chhattisgarh",
-            description: "Advanced study in information technology, focusing on software development and data science.",
+            degree: "MSc in Information & Technology",
+            institution: "Pt. Ravishankar Shukla University, Raipur",
+            duration: "2023 - 2025",
+            location: "CGPA 8.4",
+            description: "Advanced study in information technology, focusing on software development",
         },
         {
-            degree: "Bachelor of Computer Applications (BCA)",
-            institution: "Rungta College of Science and Technology",
-            duration: "2021 - 2024",
-            location: "Bhilai, Chhattisgarh",
-            description: "Foundation in computer science, software engineering, and application development.",
+            degree: "Bachelors of Computer Application",
+            institution: "RCST College, Durg University, Durg",
+            duration: "2020 - 2023",
+            location: "CGPA 8.6",
+            description: "Foundation in computer science, software engineering, and  development.",
+        },
+        {
+            degree: "Higher Secondary School",
+            institution: "Local Govt. School (CGBSE)",
+            duration: "2020",
+            location: "Percentage 64%",
+            description: "Higher secondary education.",
+        },
+        {
+            degree: "High School",
+            institution: "Local Govt. School (CGBSE)",
+            duration: "2018",
+            location: "Percentage 84%",
+            description: "High school education.",
         },
     ];
 
