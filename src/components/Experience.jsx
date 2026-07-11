@@ -21,9 +21,9 @@ const Experience = () => {
     ];
 
     return (
-        <section id="experience" className="py-24 bg-slate-900/50">
+        <section id="experience" className="py-12 md:py-24 bg-slate-900/50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ const Experience = () => {
                     </motion.p>
                 </div>
 
-                <div className="relative border-l-2 border-slate-700 ml-4 md:ml-0 md:pl-0 max-w-4xl mx-auto">
+                <div className="relative border-l-2 border-slate-700 ml-8 md:ml-0 md:pl-0 max-w-4xl mx-auto">
                     {experiences.map((exp, index) => (
                         <motion.div
                             key={index}
@@ -53,7 +53,7 @@ const Experience = () => {
                             transition={{ delay: index * 0.2 }}
                             className="mb-12 relative pl-8 md:pl-12"
                         >
-                            <div className="absolute top-0 -left-4 md:-left-5 p-2 rounded-full bg-cyan-500 text-white shadow-lg shadow-cyan-500/20">
+                            <div className="absolute top-0 -left-[18px] md:-left-5 p-2 rounded-full bg-cyan-500 text-white shadow-lg shadow-cyan-500/20">
                                 <Briefcase size={20} />
                             </div>
                             <div className="p-6 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/60 transition-all">

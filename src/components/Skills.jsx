@@ -47,16 +47,16 @@ const Skills = () => {
     }, []);
 
     return (
-        <section id="skills" className="py-24 bg-slate-900/50">
+        <section id="skills" className="py-12 md:py-24 bg-slate-900/50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className="text-3xl md:text-4xl font-bold mb-4"
                     >
-                        My <span className="text-cyan-400">Skills</span>
+                    Technical <span className="text-cyan-400">Skills</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -103,7 +103,7 @@ const Skills = () => {
                 {/* Mobile View: Auto-sliding Grid of purely icons (2x2 layout) */}
                 <div 
                     ref={scrollRef}
-                    className="md:hidden flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                    className="md:hidden flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 sm:-mx-6 sm:px-6"
                 >
                     {skillChunks.map((chunk, chunkIndex) => (
                         <div 

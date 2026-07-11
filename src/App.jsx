@@ -1,7 +1,6 @@
 import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Hobbies from "./components/Hobbies";
 import Projects from "./components/Projects";
@@ -16,7 +15,6 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Skills />
         <Education />
         <Experience />
         <Projects />
